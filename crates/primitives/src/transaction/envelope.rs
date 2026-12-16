@@ -334,10 +334,10 @@ impl TryFrom<AnyRpcTransaction> for FoundryTxEnvelope {
                     // Try to convert to deposit transaction
                     if tx.ty() == DEPOSIT_TX_TYPE_ID {
                         tx.inner
-                            .fields
+                            .fields_mut()
                             .insert("from".to_string(), serde_json::to_value(from).unwrap());
                         let deposit_tx =
-                            tx.inner.fields.deserialize_into::<TxDeposit>().map_err(|e| {
+                            tx.inner.fields().deserialize_into::<TxDeposit>().map_err(|e| {
                                 ConversionError::Custom(format!(
                                     "Failed to deserialize deposit tx: {e}"
                                 ))
@@ -348,7 +348,7 @@ impl TryFrom<AnyRpcTransaction> for FoundryTxEnvelope {
 
                     if tx.ty() == POST_EXEC_TX_TYPE_ID {
                         let post_exec_tx =
-                            tx.inner.fields.deserialize_into::<TxPostExec>().map_err(|e| {
+                            tx.inner.fields().deserialize_into::<TxPostExec>().map_err(|e| {
                                 ConversionError::Custom(format!(
                                     "Failed to deserialize post-exec tx: {e}"
                                 ))

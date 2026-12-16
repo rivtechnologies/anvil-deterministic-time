@@ -740,7 +740,7 @@ impl FromAnyRpcTransaction for TempoTxEnv {
                 ..Default::default()
             };
             let fee_token =
-                unknown.inner.fields.get_deserialized::<Address>("feeToken").and_then(Result::ok);
+                unknown.inner.fields().get_deserialized::<Address>("feeToken").and_then(Result::ok);
             return Ok(Self { inner: base, fee_token, ..Default::default() });
         }
 

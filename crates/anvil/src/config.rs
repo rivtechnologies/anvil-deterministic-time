@@ -49,7 +49,7 @@ use foundry_evm::{
     utils::{apply_chain_and_block_specific_env_changes_for_chain, block_env_from_header},
 };
 use parking_lot::RwLock;
-use rand_08::thread_rng;
+use rand_08::{Rng, thread_rng};
 use revm::{
     context::{BlockEnv, CfgEnv},
     context_interface::block::BlobExcessGasAndPrice,
@@ -2389,7 +2389,9 @@ impl AccountGenerator {
         Self {
             chain_id: CHAIN_ID,
             amount,
-            phrase: Mnemonic::<English>::new(&mut thread_rng()).to_phrase(),
+            phrase: Mnemonic::<English>::new_from_entropy(thread_rng().r#gen::<[u8; 16]>().into())
+                .to_phrase()
+                .to_string(),
             derivation_path: None,
         }
     }

@@ -9007,11 +9007,7 @@ pub fn transaction_build(
 
         match maybe_tempo_fields {
             Ok(fields) => {
-                let inner = UnknownTypedTransaction {
-                    ty: AnyTxType(TEMPO_TX_TYPE_ID),
-                    fields,
-                    memo: Default::default(),
-                };
+                let inner = UnknownTypedTransaction::new(AnyTxType(TEMPO_TX_TYPE_ID), fields);
 
                 let envelope = AnyTxEnvelope::Unknown(UnknownTxEnvelope {
                     hash: tx_hash.unwrap_or_else(|| eth_transaction.hash()),
